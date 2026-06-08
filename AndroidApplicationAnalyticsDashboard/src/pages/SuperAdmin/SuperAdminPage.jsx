@@ -110,12 +110,23 @@ export default function SuperAdminPage() {
       }
 
       /**
-       * 4. DASHBOARD (main table source)
+       * 4. DASHBOARD (main table source) & ALL USERS (for country mapping)
        * Response: { success, data: [{ id, full_name, email, phone_number,
        *             subscription_name, subscription_status, created_at,
        *             total_contacts, total_collection_amount }] }
        * This is the richest endpoint — use it as the operators table.
        */
+      const usersRes = await getAllUsers(startDate, endDate).catch(() => null);
+      const usersListRaw = usersRes?.data ?? (Array.isArray(usersRes) ? usersRes : []);
+      const countryMap = {};
+      if (Array.isArray(usersListRaw)) {
+        usersListRaw.forEach((u) => {
+          if (u.id) {
+            countryMap[u.id] = u.country;
+          }
+        });
+      }
+
       const dashRes = await getDashboardData(startDate, endDate).catch(() => null);
       const dashList = dashRes?.data ?? (Array.isArray(dashRes) ? dashRes : []);
       if (Array.isArray(dashList) && dashList.length > 0) {
@@ -124,6 +135,7 @@ export default function SuperAdminPage() {
           name: u.full_name || '—',
           email: u.email || '—',
           phone: u.phone_number || '—',
+          country: countryMap[u.id] || u.country || '—',
           registeredAt: u.created_at || '',
           status: u.subscription_status || (u.is_active === 1 ? 'active' : 'active'),
           location: u.subscription_name || '—',
@@ -133,14 +145,13 @@ export default function SuperAdminPage() {
         setActiveDashboard(dashList);
       } else {
         // Fallback: use all-users if dashboard returns empty
-        const usersRes = await getAllUsers(startDate, endDate).catch(() => null);
-        const usersListRaw = usersRes?.data ?? (Array.isArray(usersRes) ? usersRes : []);
         if (Array.isArray(usersListRaw) && usersListRaw.length > 0) {
           setUsersList(usersListRaw.map((u) => ({
             id: u.id,
             name: u.full_name || '—',
             email: u.email || '—',
             phone: u.phone_number || '—',
+            country: u.country || '—',
             registeredAt: u.created_at || '',
             status: u.is_active === 1 ? 'active' : 'inactive',
             location: u.country || '—',
@@ -171,7 +182,8 @@ export default function SuperAdminPage() {
       !search || 
       user.name.toLowerCase().includes(search.toLowerCase()) || 
       user.email.toLowerCase().includes(search.toLowerCase()) ||
-      user.phone.toLowerCase().includes(search.toLowerCase());
+      user.phone.toLowerCase().includes(search.toLowerCase()) ||
+      (user.country && user.country.toLowerCase().includes(search.toLowerCase()));
 
     const matchesStatus = statusFilter === 'all' || user.status === statusFilter;
     return matchesSearch && matchesStatus;
@@ -197,6 +209,12 @@ export default function SuperAdminPage() {
       key: 'phone',
       label: 'Phone',
       render: v => <span className="font-mono text-xs text-neutral-700 dark:text-neutral-300">{v}</span>,
+    },
+    {
+      key: 'country',
+      label: 'Country',
+      sortable: true,
+      render: v => <span className="text-sm font-medium text-neutral-600 dark:text-neutral-400">{v || '—'}</span>,
     },
     {
       key: 'totalContacts',

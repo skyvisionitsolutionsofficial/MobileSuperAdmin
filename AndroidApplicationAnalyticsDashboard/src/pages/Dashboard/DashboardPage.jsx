@@ -7,8 +7,8 @@ import KPICard from '@/components/molecules/KPICard/KPICard.jsx';
 import Skeleton from '@/components/atoms/Skeleton/Skeleton.jsx';
 import { formatNumber } from '@/utils/formatNumber.js';
 import { Users, BarChart2, Activity, Package } from '@/utils/icons.jsx';
-import { getCollectionSum, getContactCount } from '@/api/superAdmin.js';
-import { invGetBillCount, invGetBillAmount } from '@/api/superAdminInv.js';
+import { getCollectionSum, getContactCount, getRegistrationCount } from '@/api/superAdmin.js';
+import { invGetBillCount, invGetBillAmount, invGetRegistrationCount } from '@/api/superAdminInv.js';
 
 /**
  * Two real registered applications:
@@ -83,11 +83,13 @@ export default function DashboardPage() {
   async function fetchDashboardStats() {
     setLoading(true);
     try {
-      const [sumRes, contactRes, billCountRes, billAmountRes] = await Promise.allSettled([
+      const [sumRes, contactRes, billCountRes, billAmountRes, dcRegRes, invRegRes] = await Promise.allSettled([
         getCollectionSum(),
         getContactCount(),
         invGetBillCount(),
         invGetBillAmount(),
+        getRegistrationCount('2026-05-01', '2026-05-31'),
+        invGetRegistrationCount('2026-05-01', '2026-05-31'),
       ]);
 
       /**
@@ -144,9 +146,27 @@ export default function DashboardPage() {
       }
       setTotalBillAmount(invBillAmount);
 
+      // DC Registration Count
+      let dcRegistrations = 0;
+      if (dcRegRes.status === 'fulfilled' && dcRegRes.value) {
+        const list = dcRegRes.value?.data ?? (Array.isArray(dcRegRes.value) ? dcRegRes.value : []);
+        if (Array.isArray(list) && list.length > 0) {
+          dcRegistrations = Number(list[0]?.total_registrations || 0);
+        }
+      }
+
+      // INV Registration Count
+      let invRegistrations = 0;
+      if (invRegRes.status === 'fulfilled' && invRegRes.value) {
+        const list = invRegRes.value?.data ?? (Array.isArray(invRegRes.value) ? invRegRes.value : []);
+        if (Array.isArray(list) && list.length > 0) {
+          invRegistrations = Number(list[0]?.total_registrations || 0);
+        }
+      }
+
       setApps([
-        { ...BASE_APPS[0], totalUsers: dcContacts, todayVisits: dcContacts },
-        { ...BASE_APPS[1], totalUsers: invBillCount, todayVisits: invBillCount },
+        { ...BASE_APPS[0], totalUsers: dcRegistrations, todayVisits: dcRegistrations },
+        { ...BASE_APPS[1], totalUsers: invRegistrations, todayVisits: invRegistrations },
       ]);
     } catch (err) {
       console.error('Dashboard stats error:', err);
