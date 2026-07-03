@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext.jsx';
-import { Eye, EyeOff, Mail, Lock } from '@/utils/icons.jsx';
+import { Eye, EyeOff, Smartphone, Lock } from '@/utils/icons.jsx';
 
 export default function LoginPage() {
   const { login, isLoading, error } = useAuth();
@@ -9,16 +9,16 @@ export default function LoginPage() {
   const [searchParams] = useSearchParams();
   const redirectTo = searchParams.get('redirect') || '/dashboard';
 
-  const [email,      setEmail]      = useState('');
-  const [password,   setPassword]   = useState('');
+  const [phoneNumber, setPhoneNumber] = useState('');
+  const [password, setPassword] = useState('');
   const [rememberMe, setRememberMe] = useState(false);
-  const [showPass,   setShowPass]   = useState(false);
+  const [showPass, setShowPass] = useState(false);
   const [fieldErrors, setFieldErrors] = useState({});
 
   function validate() {
     const errs = {};
-    if (!email)    errs.email = 'Email is required';
-    else if (!/\S+@\S+\.\S+/.test(email)) errs.email = 'Enter a valid email address';
+    if (!phoneNumber) errs.phoneNumber = 'Phone number is required';
+    else if (!/^[0-9]{10}$/.test(phoneNumber)) errs.phoneNumber = 'Enter a valid 10-digit phone number';
     if (!password) errs.password = 'Password is required';
     return errs;
   }
@@ -28,7 +28,7 @@ export default function LoginPage() {
     const errs = validate();
     if (Object.keys(errs).length) { setFieldErrors(errs); return; }
     setFieldErrors({});
-    const result = await login(email, password, rememberMe);
+    const result = await login(phoneNumber, password, rememberMe);
     if (result.success) navigate(redirectTo, { replace: true });
   }
 
@@ -63,27 +63,27 @@ export default function LoginPage() {
           )}
 
           <form onSubmit={handleSubmit} noValidate className="space-y-4">
-            {/* Email */}
+            {/* Phone Number */}
             <div>
-              <label htmlFor="login-email" className="block text-sm font-medium text-neutral-700 dark:text-neutral-200 mb-1.5">
-                Email address
+              <label htmlFor="login-phone" className="block text-sm font-medium text-neutral-700 dark:text-neutral-200 mb-1.5">
+                Phone number
               </label>
               <div className="relative">
-                <Mail size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400 pointer-events-none" />
+                <Smartphone size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400 pointer-events-none" />
                 <input
-                  id="login-email"
-                  type="email"
-                  autoComplete="email"
-                  value={email}
-                  onChange={e => { setEmail(e.target.value); setFieldErrors(f => ({ ...f, email: '' })); }}
-                  placeholder="admin@appsight.io"
+                  id="login-phone"
+                  type="tel"
+                  autoComplete="tel"
+                  value={phoneNumber}
+                  onChange={e => { setPhoneNumber(e.target.value); setFieldErrors(f => ({ ...f, phoneNumber: '' })); }}
+                  placeholder="admin"
                   disabled={isLoading}
-                  aria-describedby={fieldErrors.email ? 'email-error' : undefined}
-                  aria-invalid={!!fieldErrors.email}
-                  className={`w-full pl-10 pr-4 py-2.5 text-sm rounded-lg border bg-white dark:bg-neutral-700 text-neutral-900 dark:text-neutral-50 placeholder:text-neutral-400 focus:outline-none focus:ring-2 transition-all ${fieldErrors.email ? 'border-danger focus:ring-danger/30' : 'border-neutral-200 dark:border-neutral-600 focus:ring-primary/30 focus:border-primary'} disabled:opacity-50`}
+                  aria-describedby={fieldErrors.phoneNumber ? 'phone-error' : undefined}
+                  aria-invalid={!!fieldErrors.phoneNumber}
+                  className={`w-full pl-10 pr-4 py-2.5 text-sm rounded-lg border bg-white dark:bg-neutral-700 text-neutral-900 dark:text-neutral-50 placeholder:text-neutral-400 focus:outline-none focus:ring-2 transition-all ${fieldErrors.phoneNumber ? 'border-danger focus:ring-danger/30' : 'border-neutral-200 dark:border-neutral-600 focus:ring-primary/30 focus:border-primary'} disabled:opacity-50`}
                 />
               </div>
-              {fieldErrors.email && <p id="email-error" role="alert" className="mt-1.5 text-xs text-danger">{fieldErrors.email}</p>}
+              {fieldErrors.phoneNumber && <p id="phone-error" role="alert" className="mt-1.5 text-xs text-danger">{fieldErrors.phoneNumber}</p>}
             </div>
 
             {/* Password */}

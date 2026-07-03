@@ -63,18 +63,18 @@ export function AuthProvider({ children }) {
     }
   }, [state.isAuthenticated]);
 
-  async function login(email, password, rememberMe = false) {
+  async function login(phoneNumber, password, rememberMe = false) {
     dispatch({ type: 'LOGIN_START' });
 
     try {
       // 1. Try real login API
-      const res = await apiLogin(email, password);
+      const res = await apiLogin(phoneNumber, password);
       
       const token = res.token || res.data?.token || 'api-token-' + Date.now();
       const user = res.user || res.data?.user || {
         id: res.user_id || 'admin',
         name: res.name || 'Daily Collection Admin',
-        email: email,
+        email: phoneNumber + '@appsight.io',
         role: 'admin',
       };
 
@@ -89,7 +89,7 @@ export function AuthProvider({ children }) {
       return { success: true };
     } catch (apiError) {
       // 2. Standard credentials fallback for sandbox testing
-      if (email === MOCK_CREDENTIALS.email && password === MOCK_CREDENTIALS.password) {
+      if (phoneNumber === MOCK_CREDENTIALS.phoneNumber && password === MOCK_CREDENTIALS.password) {
         const token = 'mock-jwt-token-' + Date.now();
         const user  = MOCK_USER;
         if (rememberMe) {

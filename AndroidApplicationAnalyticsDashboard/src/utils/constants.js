@@ -41,6 +41,7 @@ export const REGISTRATION_PERIODS = [
 export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api';
 
 export const MOCK_CREDENTIALS = {
-  email:    'admin@appsight.io',
-  password: 'password123',
+  phoneNumber: '9923482177',
+  password:    '123',
 };
+
