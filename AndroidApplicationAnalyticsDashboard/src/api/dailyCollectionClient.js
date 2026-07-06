@@ -1,7 +1,7 @@
 import axios from 'axios';
 
-export const API_BASE_URL = 'https://dailycollectionapi.skyvisionitsolutions.online';
-
+export const API_BASE_URL = 'http://192.168.1.15:4020';
+// export const API_BASE_URL = 'https://dailycollectionapi.skyvisionitsolutions.online';
 const apiClient = axios.create({
   baseURL: API_BASE_URL,
   headers: {

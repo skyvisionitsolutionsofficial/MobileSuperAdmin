@@ -1,4 +1,4 @@
-import invClient from './invClient.js';
+import invClient from './invoiceClient.js';
 
 /**
  * INV SERVICE — All endpoints hit http://localhost:4010 (locally)

@@ -5,8 +5,8 @@ import {
   invGetDashboardData,
   invGetBillCount,
   invGetBillAmount,
-} from '@/api/superAdminInv.js';
-import { invGetBillDetails } from '@/api/superAdminInv.js';
+} from '@/api/invoice.js';
+import { invGetBillDetails } from '@/api/invoice.js';
 import KPICard from '@/components/molecules/KPICard/KPICard.jsx';
 import DataTable from '@/components/organisms/DataTable/DataTable.jsx';
 import Avatar from '@/components/atoms/Avatar/Avatar.jsx';

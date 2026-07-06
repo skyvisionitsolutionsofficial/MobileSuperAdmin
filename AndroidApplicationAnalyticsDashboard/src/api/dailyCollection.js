@@ -1,4 +1,4 @@
-import apiClient from './client.js';
+import apiClient from './dailyCollectionClient.js';
 
 /**
  * 1. REGISTRATION COUNT

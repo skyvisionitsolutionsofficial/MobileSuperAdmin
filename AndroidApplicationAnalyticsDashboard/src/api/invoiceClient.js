@@ -5,7 +5,8 @@ import axios from 'axios';
  * Locally:     http://localhost:4010
  * Production:  https://invoiceapi.skyvisionitsolutions.online  (update if domain differs)
  */
-export const INV_API_BASE_URL = 'https://invoiceapi.skyvisionitsolutions.online';
+// export const INV_API_BASE_URL = 'https://invoiceapi.skyvisionitsolutions.online';
+export const INV_API_BASE_URL = 'http://192.168.1.15:4010';
 
 const invClient = axios.create({
   baseURL: INV_API_BASE_URL,

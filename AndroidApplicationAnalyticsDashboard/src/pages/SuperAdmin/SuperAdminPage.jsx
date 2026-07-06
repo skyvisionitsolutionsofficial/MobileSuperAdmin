@@ -5,7 +5,7 @@ import {
   getRegistrationCount, 
   getAllUsers, 
   getDashboardData 
-} from '@/api/superAdmin.js';
+} from '@/api/dailyCollection.js';
 import KPICard from '@/components/molecules/KPICard/KPICard.jsx';
 import DataTable from '@/components/organisms/DataTable/DataTable.jsx';
 import Avatar from '@/components/atoms/Avatar/Avatar.jsx';

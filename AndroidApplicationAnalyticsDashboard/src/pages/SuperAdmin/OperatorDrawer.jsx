@@ -3,7 +3,7 @@ import DrawerOverlay from '@/components/layout/DrawerOverlay/DrawerOverlay.jsx';
 import Avatar from '@/components/atoms/Avatar/Avatar.jsx';
 import Badge from '@/components/atoms/Badge/Badge.jsx';
 import TabBar from '@/components/molecules/TabBar/TabBar.jsx';
-import { getCollectionDetails, getContactDetails } from '@/api/superAdmin.js';
+import { getCollectionDetails, getContactDetails } from '@/api/dailyCollection.js';
 import { formatDate } from '@/utils/formatDate.js';
 import { formatNumber } from '@/utils/formatNumber.js';
 import { Clock, Smartphone, BarChart2, Activity, Zap } from '@/utils/icons.jsx';

@@ -1,4 +1,4 @@
-import apiClient from './client.js';
+import apiClient from './dailyCollectionClient.js';
 
 /**
  * Sends a login request to the API backend.

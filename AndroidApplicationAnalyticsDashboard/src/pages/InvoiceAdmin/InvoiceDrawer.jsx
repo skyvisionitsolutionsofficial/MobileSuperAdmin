@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import DrawerOverlay from '@/components/layout/DrawerOverlay/DrawerOverlay.jsx';
 import Avatar from '@/components/atoms/Avatar/Avatar.jsx';
 import Badge from '@/components/atoms/Badge/Badge.jsx';
-import { invGetBillDetails } from '@/api/superAdminInv.js';
+import { invGetBillDetails } from '@/api/invoice.js';
 import { formatDate } from '@/utils/formatDate.js';
 import { formatNumber } from '@/utils/formatNumber.js';
 import { Clock, FileText, Zap } from '@/utils/icons.jsx';

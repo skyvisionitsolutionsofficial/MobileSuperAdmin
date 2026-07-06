@@ -6,6 +6,7 @@ import DashboardPage    from '@/pages/Dashboard/DashboardPage.jsx';
 import AppDetailPage    from '@/pages/AppDetail/AppDetailPage.jsx';
 import SuperAdminPage   from '@/pages/SuperAdmin/SuperAdminPage.jsx';
 import InvoiceAdminPage from '@/pages/InvoiceAdmin/InvoiceAdminPage.jsx';
+import DebtorsCreditorsAdminPage from '@/pages/DebtorsCreditorsAdmin/DebtorsCreditorsAdminPage.jsx';
 import ForgotPasswordPage from '@/pages/ForgotPassword/ForgotPasswordPage.jsx';
 import NotFoundPage     from '@/pages/NotFound/NotFoundPage.jsx';
 import TopNavbar        from '@/components/layout/TopNavbar/TopNavbar.jsx';
@@ -77,6 +78,12 @@ export default function AppRouter() {
         <Route path="/invoice-admin" element={
           <ProtectedRoute>
             <AppLayout><InvoiceAdminPage /></AppLayout>
+          </ProtectedRoute>
+        } />
+
+        <Route path="/debtors-creditors-admin" element={
+          <ProtectedRoute>
+            <AppLayout><DebtorsCreditorsAdminPage /></AppLayout>
           </ProtectedRoute>
         } />
 

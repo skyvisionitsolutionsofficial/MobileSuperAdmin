@@ -7,8 +7,9 @@ import KPICard from '@/components/molecules/KPICard/KPICard.jsx';
 import Skeleton from '@/components/atoms/Skeleton/Skeleton.jsx';
 import { formatNumber } from '@/utils/formatNumber.js';
 import { Users, BarChart2, Activity, Package } from '@/utils/icons.jsx';
-import { getCollectionSum, getContactCount, getRegistrationCount } from '@/api/superAdmin.js';
-import { invGetBillCount, invGetBillAmount, invGetRegistrationCount } from '@/api/superAdminInv.js';
+import { getCollectionSum, getContactCount, getRegistrationCount } from '@/api/dailyCollection.js';
+import { invGetBillCount, invGetBillAmount, invGetRegistrationCount } from '@/api/invoice.js';
+import { getDebtorsCreditorsData } from '@/api/debtorsCreditors.js';
 
 /**
  * Two real registered applications:
@@ -54,6 +55,24 @@ const BASE_APPS = [
     avgSessionDuration: 0,
     crashRate: 0,
   },
+  {
+    id: 'mobile-dashboard',
+    name: 'Debtors-Creditors',
+    packageName: 'online.skyvisionitsolutions.mobiledashboard',
+    iconUrl: null,
+    iconColor: '#7C3AED',
+    version: '1.0.0',
+    status: 'active',
+    registeredAt: '2026-06-01T00:00:00Z',
+    totalUsers: 0,
+    todayVisits: 0,
+    visitsDelta: 0,
+    lastActive: new Date().toISOString(),
+    dau: 0,
+    mau: 0,
+    avgSessionDuration: 0,
+    crashRate: 0,
+  },
 ];
 
 function sortApps(apps, sortBy) {
@@ -83,13 +102,14 @@ export default function DashboardPage() {
   async function fetchDashboardStats() {
     setLoading(true);
     try {
-      const [sumRes, contactRes, billCountRes, billAmountRes, dcRegRes, invRegRes] = await Promise.allSettled([
+      const [sumRes, contactRes, billCountRes, billAmountRes, dcRegRes, invRegRes, mobileDashRes] = await Promise.allSettled([
         getCollectionSum(),
         getContactCount(),
         invGetBillCount(),
         invGetBillAmount(),
         getRegistrationCount('2026-05-01', '2026-05-31'),
         invGetRegistrationCount('2026-05-01', '2026-05-31'),
+        getDebtorsCreditorsData(),
       ]);
 
       /**
@@ -164,9 +184,16 @@ export default function DashboardPage() {
         }
       }
 
+      // Mobile Dashboard Registration Count
+      let mobileRegistrations = 0;
+      if (mobileDashRes.status === 'fulfilled' && mobileDashRes.value) {
+        mobileRegistrations = Number(mobileDashRes.value?.data?.totalRegistrations?.total_registrations || 0);
+      }
+
       setApps([
         { ...BASE_APPS[0], totalUsers: dcRegistrations, todayVisits: dcRegistrations },
         { ...BASE_APPS[1], totalUsers: invRegistrations, todayVisits: invRegistrations },
+        { ...BASE_APPS[2], totalUsers: mobileRegistrations, todayVisits: mobileRegistrations },
       ]);
     } catch (err) {
       console.error('Dashboard stats error:', err);
@@ -262,6 +289,7 @@ export default function DashboardPage() {
                 navigate(
                   app.id === 'daily-collection' ? '/super-admin' :
                   app.id === 'invoice'          ? '/invoice-admin' :
+                  app.id === 'mobile-dashboard' ? '/debtors-creditors-admin' :
                   `/app/${app.id}`
                 )
               }
