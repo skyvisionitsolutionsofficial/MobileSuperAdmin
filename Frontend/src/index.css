@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+
+@media (max-width: 768px) {
+
+     td,
+    th {
+        padding: 5px !important;
+    }
+
+    .min-h-screen {
+          padding:20px 10px !important;
+    }
+}
